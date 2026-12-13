@@ -17,7 +17,7 @@
   <header class="site-header">
     <div class="container header-top">
       <div class="location-badge">
-        <svg viewBox="0 0 24 24" class="icon-pin"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+        <img src="Иконки/boxicons_location-filled.png" alt="Локація" class="icon-pin">
         <span>Дніпро UK</span>
       </div>
 
@@ -26,27 +26,27 @@
       <div class="header-actions">
         <div class="action-icons">
           <button type="button" class="icon-btn" data-nav="profile" title="Особистий кабінет" aria-label="Профіль">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <img src="Иконки/iconamoon_profile-fill.png" alt="Профіль" class="icon-img">
           </button>
           <button type="button" class="icon-btn" id="favHeaderBtn" title="Обране" aria-label="Обране">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23.5 8.5 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            <img src="Иконки/ant-design_heart-filled.png" alt="Обране" class="icon-img">
             <span class="badge-count" id="favCount">0</span>
           </button>
           <button type="button" class="icon-btn" id="headerCartBtn" data-nav="checkout" title="Кошик" aria-label="Кошик">
-            <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M9 11a3 3 0 0 0 6 0"/></svg>
+            <img src="Иконки/boxicons_shopping-bag-alt-filled.png" alt="Кошик" class="icon-img">
             <span class="badge-count" id="cartCount">3</span>
           </button>
         </div>
         <div class="search-pill">
           <input type="text" id="searchInput" placeholder="Пошук" aria-label="Пошук товарів" />
-          <svg viewBox="0 0 24 24" class="icon-search"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <img src="Иконки/ant-design_search-outlined.png" alt="Пошук" class="icon-search">
         </div>
       </div>
     </div>
 
     <div class="container header-nav-bar">
       <button type="button" class="catalog-btn" data-nav="catalog">
-        <span class="burger-lines"><span></span><span></span><span></span></span>
+        <img src="Иконки/iconamoon_menu-burger-horizontal.png" alt="Каталог" class="icon-burger">
         <span>Каталог</span>
       </button>
 
@@ -65,45 +65,8 @@
     <!-- 1. ГОЛОВНА СТОРІНКА -->
     <section id="view-home" class="page-view active">
       <div class="container">
-        <div class="hero-banner tilt-card" data-tilt>
-          <div class="hero-visual">
-            <div class="hero-pedestal">
-              <div class="hero-bags-composition">
-                <svg viewBox="0 0 420 280" class="hero-svg-art">
-                  <defs>
-                    <linearGradient id="glassBox" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
-                      <stop offset="100%" stop-color="#b993a8" stop-opacity="0.45"/>
-                    </linearGradient>
-                    <linearGradient id="bagBeige" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#e5c8be"/>
-                      <stop offset="100%" stop-color="#b78e82"/>
-                    </linearGradient>
-                    <linearGradient id="bagTaupe" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#cfa99e"/>
-                      <stop offset="100%" stop-color="#8c645b"/>
-                    </linearGradient>
-                  </defs>
-                  <polygon points="90,210 290,210 340,235 140,235" fill="url(#glassBox)" stroke="#fff" stroke-opacity="0.6"/>
-                  <rect x="90" y="210" width="200" height="55" fill="url(#glassBox)" stroke="#fff" stroke-opacity="0.5"/>
-                  <polygon points="290,210 340,235 340,275 290,265" fill="#9a7b8c" opacity="0.45"/>
-                  <path d="M135,105 C135,65 175,65 175,105" fill="none" stroke="#7d584f" stroke-width="5"/>
-                  <polygon points="118,105 192,105 202,195 108,195" fill="url(#bagTaupe)"/>
-                  <path d="M235,115 C235,85 265,85 265,115" fill="none" stroke="#9e7b72" stroke-width="4"/>
-                  <rect x="215" y="110" width="70" height="95" rx="28" fill="url(#bagBeige)"/>
-                  <rect x="105" y="165" width="78" height="48" rx="8" fill="#9e766c"/>
-                  <polygon points="105,165 144,192 183,165" fill="#b98f84"/>
-                  <rect x="200" y="162" width="66" height="50" rx="10" fill="#d9b6ab"/>
-                  <rect x="228" y="182" width="10" height="12" rx="2" fill="#f7e3b5"/>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="hero-copy">
-            <h1>ELEVATE<br>YOUR STYLE</h1>
-            <p>DISCOVER OUR NEW<br>HANDBAG COLLECTION</p>
-            <button type="button" class="btn-outline-pill" data-nav="catalog">SHOP NOW</button>
-          </div>
+        <div class="hero-banner hero-banner-photo tilt-card" data-tilt data-nav="catalog" role="button" tabindex="0" aria-label="Перейти до каталогу">
+          <img src="Photographs/Rectangle 6.png" alt="Elevate Your Style — Discover our new handbag collection" class="hero-banner-img">
         </div>
       </div>
 
@@ -242,7 +205,9 @@
       <div class="container profile-layout">
         <aside class="profile-sidebar">
           <div class="user-card-pink">
-            <div class="user-avatar">МВ</div>
+            <div class="user-avatar">
+              <img src="Photographs/Rectangle 49.png" alt="Верба Марія Павлівна">
+            </div>
             <div>
               <strong>Верба Марія Павлівна</strong>
               <span>verba.maria.com</span>
@@ -271,28 +236,28 @@
 
           <div class="orders-history-list">
             <div class="order-row-card">
-              <div class="order-thumb" data-bag="0"></div>
+              <div class="order-thumb" data-bag="0" data-img="Photographs/Rectangle 69.png"></div>
               <div class="order-name"><strong>Сумка через плече</strong><span>Артикул 4587</span></div>
               <div class="order-status"><span class="status-badge">Доставлено</span></div>
               <div class="order-meta"><span>12.08.2025</span><strong>1850 грн</strong></div>
             </div>
 
             <div class="order-row-card">
-              <div class="order-thumb" data-bag="3"></div>
+              <div class="order-thumb" data-bag="7" data-img="Photographs/Rectangle 60.png"></div>
               <div class="order-name"><strong>Сумка-багет</strong><span>Артикул 3201</span></div>
               <div class="order-status"><span class="status-badge">Доставлено</span></div>
               <div class="order-meta"><span>05.08.2025</span><strong>2400 грн</strong></div>
             </div>
 
             <div class="order-row-card">
-              <div class="order-thumb" data-bag="2"></div>
+              <div class="order-thumb" data-bag="6" data-img="Photographs/Rectangle 61.png"></div>
               <div class="order-name"><strong>Рюкзак</strong><span>Артикул 7120</span></div>
               <div class="order-status"><span class="status-badge">В обробці</span></div>
               <div class="order-meta"><span>28.07.2025</span><strong>2300 грн</strong></div>
             </div>
 
             <div class="order-row-card">
-              <div class="order-thumb" data-bag="1"></div>
+              <div class="order-thumb" data-bag="1" data-img="Photographs/Rectangle 70.png"></div>
               <div class="order-name"><strong>Сумка на ланцюжку</strong><span>Артикул 6890</span></div>
               <div class="order-status"><span class="status-badge">Доставлено</span></div>
               <div class="order-meta"><span>15.07.2025</span><strong>1900 грн</strong></div>
@@ -310,12 +275,12 @@
             <h3>Способи доставки</h3>
             <div class="info-cards-pair">
               <div class="pink-square-card tilt-card" data-tilt>
-                <div class="card-icon">🚚</div>
+                <div class="card-icon"><img src="Иконки/griddy-icons_delivery-filled.png" alt="Нова Пошта" class="card-icon-img"></div>
                 <strong>Нова Пошта</strong>
                 <span>1-3 дні</span>
               </div>
               <div class="pink-square-card tilt-card" data-tilt>
-                <div class="card-icon">🏪</div>
+                <div class="card-icon"><img src="Иконки/fluent_building-shop-24-filled.png" alt="Самовивіз" class="card-icon-img"></div>
                 <strong>Самовивіз з магазину</strong>
                 <span>З 10:00 до 20:00</span>
               </div>
@@ -326,16 +291,22 @@
             <h3>Варіанти оплати</h3>
             <div class="info-cards-triple">
               <div class="pink-square-card tilt-card" data-tilt>
-                <div class="pay-logos"><span>VISA</span> <span>MC</span></div>
+                <div class="pay-logos">
+                  <img src="Иконки/brandico_visa.png" alt="Visa" class="pay-logo-img">
+                  <img src="Иконки/brandico_mastercard.png" alt="Mastercard" class="pay-logo-img">
+                </div>
                 <strong>Оплата карткою</strong>
                 <span>Visa, Mastercard</span>
               </div>
               <div class="pink-square-card tilt-card" data-tilt>
-                <div class="card-icon">📱</div>
+                <div class="pay-logos">
+                  <img src="Иконки/logos_google-pay.png" alt="Google Pay" class="pay-logo-img">
+                  <img src="Иконки/cib_apple-pay.png" alt="Apple Pay" class="pay-logo-img">
+                </div>
                 <strong>Google Pay / Apple Pay</strong>
               </div>
               <div class="pink-square-card tilt-card" data-tilt>
-                <div class="card-icon">💵</div>
+                <div class="card-icon"><img src="Иконки/game-icons_take-my-money.png" alt="Готівка" class="card-icon-img"></div>
                 <strong>Готівкою при отриманні</strong>
               </div>
             </div>
@@ -346,8 +317,8 @@
           <h3>Контакти магазину</h3>
           <div class="contacts-pink-banner">
             <div>
-              <p><strong>Адреса шоу-руму:</strong><br>м. Дніпро, вул. Старомостова</p>
-              <p><strong>Телефон:</strong><br>+380691254669</p>
+              <p class="contact-line"><img src="Иконки/boxicons_location-filled.png" alt="Адреса" class="contact-icon"> <span><strong>Адреса шоу-руму:</strong><br>м. Дніпро, вул. Старомостова</span></p>
+              <p class="contact-line"><img src="Иконки/basil_mobile-phone-outline.png" alt="Телефон" class="contact-icon"> <span><strong>Телефон:</strong><br>+380691254669</span></p>
             </div>
             <div>
               <p><strong>Години роботи:</strong><br>Пн-Нд: 10:00-20:00</p>

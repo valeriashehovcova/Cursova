@@ -14,7 +14,8 @@ const PRODUCTS = [
     sku: '#1080101',
     color: '#2e1c21',
     accent: '#d8b47c',
-    shape: 'kelly'
+    shape: 'kelly',
+    image: 'Photographs/Rectangle 69.png'
   },
   {
     id: 2,
@@ -28,7 +29,8 @@ const PRODUCTS = [
     sku: '#1080102',
     color: '#6e3b38',
     accent: '#c89b6e',
-    shape: 'winged'
+    shape: 'winged',
+    image: 'Photographs/Rectangle 22.png'
   },
   {
     id: 3,
@@ -42,7 +44,8 @@ const PRODUCTS = [
     sku: '#1080103',
     color: '#e6cfc6',
     accent: '#9c6e5c',
-    shape: 'soft'
+    shape: 'soft',
+    image: 'Photographs/Rectangle 23.png'
   },
   {
     id: 4,
@@ -56,7 +59,8 @@ const PRODUCTS = [
     sku: '#1080104',
     color: '#7a3e28',
     accent: '#e2bd78',
-    shape: 'crossbody'
+    shape: 'crossbody',
+    image: 'Photographs/Rectangle 14.png'
   },
   {
     id: 5,
@@ -69,7 +73,8 @@ const PRODUCTS = [
     sku: '#1080201',
     color: '#753320',
     accent: '#e4be7b',
-    shape: 'tote'
+    shape: 'tote',
+    image: 'Photographs/Rectangle 22.png'
   },
   {
     id: 6,
@@ -82,7 +87,8 @@ const PRODUCTS = [
     sku: '#1080202',
     color: '#efe1dc',
     accent: '#d6b06b',
-    shape: 'kelly'
+    shape: 'kelly',
+    image: 'Photographs/Rectangle 23.png'
   },
   {
     id: 7,
@@ -95,7 +101,8 @@ const PRODUCTS = [
     sku: '#1080203',
     color: '#735351',
     accent: '#d4af6a',
-    shape: 'birkin'
+    shape: 'birkin',
+    image: 'Photographs/Rectangle 21.png'
   },
   {
     id: 8,
@@ -108,7 +115,8 @@ const PRODUCTS = [
     sku: '#1080204',
     color: '#f2e2dc',
     accent: '#d9b56c',
-    shape: 'flap'
+    shape: 'flap',
+    image: 'Photographs/Rectangle 60.png'
   },
   {
     id: 9,
@@ -121,7 +129,8 @@ const PRODUCTS = [
     sku: '#1080301',
     color: '#6b3e31',
     accent: '#d8b47c',
-    shape: 'crossbody'
+    shape: 'crossbody',
+    image: 'Photographs/Rectangle 14.png'
   },
   {
     id: 10,
@@ -134,7 +143,8 @@ const PRODUCTS = [
     sku: '#1080302',
     color: '#251e22',
     accent: '#e2bd78',
-    shape: 'kelly'
+    shape: 'kelly',
+    image: 'Photographs/Rectangle 43.png'
   },
   {
     id: 11,
@@ -147,7 +157,8 @@ const PRODUCTS = [
     sku: '#1080303',
     color: '#4c2b27',
     accent: '#d4b499',
-    shape: 'hobo'
+    shape: 'hobo',
+    image: 'Photographs/Rectangle 16.png'
   },
   {
     id: 12,
@@ -160,7 +171,8 @@ const PRODUCTS = [
     sku: '#1080304',
     color: '#e5a7a1',
     accent: '#c2d1b2',
-    shape: 'flap'
+    shape: 'flap',
+    image: 'Photographs/Rectangle 23.png'
   },
   {
     id: 13,
@@ -173,7 +185,8 @@ const PRODUCTS = [
     sku: '#1080305',
     color: '#9e1922',
     accent: '#e8a23a',
-    shape: 'flap'
+    shape: 'flap',
+    image: 'Photographs/Rectangle 21.png'
   },
   {
     id: 14,
@@ -186,11 +199,16 @@ const PRODUCTS = [
     sku: '#1080306',
     color: '#e69d28',
     accent: '#9cc3d5',
-    shape: 'boston'
+    shape: 'boston',
+    image: 'Photographs/Rectangle 24.png'
   }
 ];
 
 function createBagSVG(bag) {
+  if (bag && bag.image) {
+    return `<img src="${bag.image}" alt="${bag.title || 'Сумка'}" class="product-photo" loading="lazy">`;
+  }
+
   const c = bag.color;
   const a = bag.accent;
 
@@ -277,10 +295,10 @@ function renderTealCard(product) {
         <span class="tag-badge">${product.badge}</span>
         <div class="card-mini-actions">
           <button type="button" class="mini-action-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${product.id}, this)" title="В обране">
-            <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9C.5 8.5 3 5 6.5 5c2 0 3.5 1 5.5 3 2-2 3.5-3 5.5-3C21 5 23.5 8.5 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+            <img src="Иконки/ant-design_heart-filled.png" alt="В обране" class="mini-icon-img">
           </button>
           <button type="button" class="mini-action-btn" onclick="addToCart(${product.id}, this)" title="Додати до кошика">
-            <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M9 11a3 3 0 0 0 6 0"/></svg>
+            <img src="Иконки/boxicons_shopping-bag-alt-filled.png" alt="До кошика" class="mini-icon-img">
           </button>
         </div>
       </div>
@@ -335,6 +353,10 @@ function initLists() {
   renderCatalog();
 
   document.querySelectorAll('.order-thumb').forEach(el => {
+    if (el.dataset.img) {
+      el.innerHTML = `<img src="${el.dataset.img}" alt="Замовлення" class="product-photo">`;
+      return;
+    }
     const idx = Number(el.dataset.bag) || 0;
     const safeBag = PRODUCTS[idx] || PRODUCTS[0];
     el.innerHTML = createBagSVG(safeBag);

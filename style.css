@@ -71,7 +71,7 @@ body {
 .icon-pin {
   width: 22px;
   height: 22px;
-  fill: #241922;
+  object-fit: contain;
 }
 
 .brand-logo {
@@ -116,9 +116,11 @@ body {
   transform: translateY(-2px) scale(1.1);
 }
 
-.icon-btn svg {
+.icon-btn svg,
+.icon-btn .icon-img {
   width: 24px;
   height: 24px;
+  object-fit: contain;
   fill: none;
   stroke: #241922;
   stroke-width: 1.8;
@@ -162,9 +164,14 @@ body {
 .icon-search {
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: #241922;
-  stroke-width: 2;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.icon-burger {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .header-nav-bar {
@@ -275,11 +282,18 @@ body {
   transform-style: preserve-3d;
 }
 
-.hero-svg-art {
+.hero-banner.hero-banner-photo {
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.hero-banner-img {
   width: 100%;
-  max-width: 420px;
-  filter: drop-shadow(0 18px 24px rgba(80, 50, 65, 0.2));
-  animation: floatBag 5s ease-in-out infinite;
+  height: auto;
+  display: block;
+  border-radius: 36px;
 }
 
 @keyframes floatBag {
@@ -377,14 +391,18 @@ body {
   transform: translateZ(18px);
 }
 
-.card-img-box svg {
-  width: 82%;
-  height: 82%;
+.card-img-box svg,
+.card-img-box .product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.product-card-teal:hover .card-img-box svg {
-  transform: scale(1.08) rotate(-2deg);
+.product-card-teal:hover .card-img-box svg,
+.product-card-teal:hover .card-img-box .product-photo {
+  transform: scale(1.06);
 }
 
 .card-title {
@@ -441,9 +459,11 @@ body {
   transform: scale(1.18);
 }
 
-.mini-action-btn svg {
+.mini-action-btn svg,
+.mini-action-btn .mini-icon-img {
   width: 21px;
   height: 21px;
+  object-fit: contain;
   fill: none;
   stroke: #241922;
   stroke-width: 1.8;
@@ -452,6 +472,11 @@ body {
 .mini-action-btn.active svg {
   fill: #ff5ca8;
   stroke: #ff5ca8;
+}
+
+.mini-action-btn.active .mini-icon-img {
+  filter: drop-shadow(0 0 4px rgba(255, 92, 168, 0.85));
+  transform: scale(1.15);
 }
 
 /* ПРО НАС */
@@ -628,9 +653,12 @@ body {
   cursor: pointer;
 }
 
-.marble-img-wrap svg {
-  width: 75%;
-  height: 75%;
+.marble-img-wrap svg,
+.marble-img-wrap .product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .marble-card-title {
@@ -687,9 +715,12 @@ body {
   box-shadow: 0 16px 32px rgba(44, 36, 43, 0.12);
 }
 
-.product-detail-image svg {
-  width: 82%;
-  height: 82%;
+.product-detail-image svg,
+.product-detail-image .product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
 }
 
 .product-detail-info {
@@ -784,13 +815,21 @@ body {
 }
 
 .user-avatar {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--pink-pill);
   display: grid;
   place-items: center;
   font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .user-card-pink strong {
@@ -874,9 +913,12 @@ body {
   place-items: center;
 }
 
-.order-thumb svg {
+.order-thumb svg,
+.order-thumb .product-photo {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .order-name strong {
@@ -950,6 +992,38 @@ body {
 .pay-logos {
   font-size: 22px;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+}
+
+.card-icon-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.pay-logo-img {
+  height: 28px;
+  width: auto;
+  max-width: 52px;
+  object-fit: contain;
+}
+
+.contact-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .contacts-pink-banner {
@@ -1070,9 +1144,12 @@ body {
   padding: 4px;
 }
 
-.summary-thumb svg {
+.summary-thumb svg,
+.summary-thumb .product-photo {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .summary-totals {
@@ -1137,9 +1214,12 @@ body {
   will-change: transform, opacity;
 }
 
-.bezier-flyer svg {
+.bezier-flyer svg,
+.bezier-flyer .product-photo {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .cart-bounce {
