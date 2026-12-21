@@ -290,7 +290,6 @@ function renderTealCard(product) {
         ${product.oldPrice ? `<div class="old-price">${product.oldPrice.toLocaleString('uk-UA')} грн</div>` : ''}
         <div class="current-price">${product.price.toLocaleString('uk-UA')} грн</div>
       </div>
-
       <div class="card-footer-row">
         <span class="tag-badge">${product.badge}</span>
         <div class="card-mini-actions">
@@ -313,9 +312,9 @@ function renderCatalog(category = 'all', query = '') {
   const normalizedQuery = query.trim().toLowerCase();
   const filtered = PRODUCTS.filter(p => {
     const matchCat = category === 'all' || p.category === category;
-    const matchQuery = !normalizedQuery
-      || p.title.toLowerCase().includes(normalizedQuery)
-      || p.enTitle.toLowerCase().includes(normalizedQuery);
+    const matchQuery = !normalizedQuery ||
+      p.title.toLowerCase().includes(normalizedQuery) ||
+      p.enTitle.toLowerCase().includes(normalizedQuery);
     return matchCat && matchQuery;
   });
 
